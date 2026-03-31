@@ -14,8 +14,8 @@ try:
     time.sleep(4) # Page aane ka wait
 
     # give your email And pass
-    driver.find_element(By.ID, "email").send_keys("ajaysingh152003@gmail.com")
-    driver.find_element(By.ID, "password").send_keys("9120645660@Ajay")
+    driver.find_element(By.ID, "email").send_keys("your email")
+    driver.find_element(By.ID, "password").send_keys("your pass")
 
     
     driver.find_element(By.ID, "login_submit").click()
