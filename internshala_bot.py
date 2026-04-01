@@ -9,9 +9,9 @@ driver.maximize_window()
 
 try:
    #for login
-    print("Login page par ja rahe hain...")
+    print("Login page loading...")
     driver.get("https://internshala.com/login/user")
-    time.sleep(4) # Page aane ka wait
+    time.sleep(4) #waiting time for loading page
 
     # give your email And pass
     driver.find_element(By.ID, "email").send_keys("your email")
@@ -19,27 +19,27 @@ try:
 
     
     driver.find_element(By.ID, "login_submit").click()
-    print("Login button click ho gaya!")
+    print("Login button cliced!")
 
     # for cpacha
-    print("Agar Captcha test aaye toh manually solve kijiye...")
+    print("solve captcha maually..")
     time.sleep(15) 
 
     # internship page type according to your preference in url
-    print("Python Internships page load ho raha hai...")
+    print("Python Internships loading...")
     driver.get("https://internshala.com/internships/python-internship/")
     time.sleep(5)
 
     # applying
     cards = driver.find_elements(By.CLASS_NAME, "individual_internship")
-    main_page = driver.current_window_handle # Ye humara main tab hai
+    main_page = driver.current_window_handle # this is main tab
     
-    print(f"Total {len(cards)} internships mili hain. Chalo apply karein!")
+    print(f"Total {len(cards)} internship found!")
 
 
     for i in range(1, len(cards)):
         try:
-            print(f"\n---> Job {i+1} ke liye apply kar rahe hain...")
+            print(f"\n---> Job {i} applying for internship...")
             
             
             cards = driver.find_elements(By.CLASS_NAME, "individual_internship")
@@ -60,11 +60,11 @@ try:
             
             try:
                 driver.find_element(By.ID, "apply_now_button").click()
-                print("   - 'Apply Now' click kiya (ID se)")
+                print("   - 'Apply Now' clicked(ID se)")
             except:
                 # by xpath by chance id doesnt
                 driver.find_element(By.XPATH, "//*[contains(text(), 'Apply now')]").click()
-                print("   - 'Apply Now' click kiya (Text se)")
+                print("   - 'Apply Now' clicked (Text se)")
                 
             time.sleep(3)
             
@@ -107,16 +107,16 @@ try:
                 driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", submit_btn)
                 time.sleep(1)
                 submit_btn.click()
-                print(f"   - Job {i+1} Successfully Applied!")
+                print(f"   - Job {i} Successfully Applied!")
                 time.sleep(3) 
             except Exception as e:
-                print(f"   - Submit button nahi mila ya dab nahi paya. Error: {e}")
+                print(f"   - Submit button not clicked. Error: {e}")
             
             # back to main page
             tabs = driver.window_handles
             if len(tabs) > 1:
                 driver.close() 
-                driver.switch_to.window(main_page) #
+                driver.switch_to.window(main_page) # for switching to main tab
             else:
                 driver.back() 
                 
@@ -124,7 +124,7 @@ try:
 
         except Exception as e:
             
-            print(f" Job {i+1} mein koi gadbadi aayi. Skip kar rahe hain... (Error: {e})")
+            print(f" Job {i} there is error in error while applying... (Error: {e})")
             
             
             tabs = driver.window_handles
@@ -137,5 +137,5 @@ try:
             continue 
 
 finally:
-    print("\n Sctpt is closing...")
+    print("\n Script is closing...")
     driver.quit() 
